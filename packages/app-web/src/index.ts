@@ -22,3 +22,4 @@ export { createBrowserInstance } from "./browser/index.js";
 // @side-only server
 export * from "./cli-helper.js";
 export { SFWebRequest, getSfRequest } from "./request/index.js";
+export * from "./error.js";

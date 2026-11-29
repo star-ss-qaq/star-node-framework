@@ -26,7 +26,7 @@ export const createServerRender: (
 			const data = await nextPromise;
 			return new ResponseWithMeta({
 				code: data.code || 200,
-				headers: data.header || {},
+				header: data.header || {},
 				data: data.data,
 			});
 		}

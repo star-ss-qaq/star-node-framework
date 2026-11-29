@@ -8,6 +8,7 @@ import { RenderContext } from "../../render/index.js";
 import { RenderConfig, ViewMeta } from "../../types.js";
 import { getSfRequest, SFWebRequest } from "../../../request/index.js";
 import { ResponseWithMeta } from "../../../return-types/response-with-meta.js";
+import { baseErrorRender } from "../base-error-render.js";
 
 function createRawDataContext(config: RenderConfig, route: RouteType<"GET">) {
 	const routeRawContext = new SFRawDataContext(route);
@@ -42,6 +43,13 @@ async function createRenderContext(
 		const { obj, propertyKey } = route.finalRoute;
 		let view = route.finalRoute.context.view;
 		const layouts = route.allRoute.flatMap((r) => getLayouts(r.obj));
+		layouts.unshift({
+			render: baseErrorRender,
+			dataHandle: {
+				handleSelfData: (data) => data,
+				handleParentData: () => undefined,
+			},
+		});
 		const [data] = await Promise.all([
 			typeof (obj as any)[propertyKey] === "function"
 				? dataFn()

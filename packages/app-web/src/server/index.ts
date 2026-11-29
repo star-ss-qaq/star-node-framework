@@ -24,6 +24,7 @@ import {
 	runWithSignal,
 } from "../abort-signal/server.js";
 import { removePrefix } from "../view/utils/remove-prefix.js";
+import { ServerError } from "../error.js";
 
 const textEncoder = new TextEncoder();
 
@@ -62,6 +63,22 @@ export function createServerFactory(object: any) {
 								(info) => getInterceptors(info.obj),
 							);
 
+							interceptors.unshift(async (req, next) => {
+								try {
+									return await next(req);
+								} catch (e) {
+									if (e instanceof ServerError) {
+										return new ResponseWithMeta(null, {
+											code: e.code,
+											header: {
+												"x-sf-server-error-name": encodeURI(e.name),
+												"x-sf-server-error-message": encodeURI(e.message),
+											},
+										});
+									}
+									throw e;
+								}
+							});
 							interceptors.unshift(serverRender);
 
 							let body: any = null;
