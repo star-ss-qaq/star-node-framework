@@ -123,8 +123,19 @@ export class RenderContext {
 				);
 			} else if (this.render.renderToString) {
 				Promise.resolve(
-					this.render.renderToString(fullDataContext, this.prop, this._child),
-				).then((html) => (dom.innerHTML = html));
+					this.render.renderToString(
+						fullDataContext,
+						this.prop,
+						RenderContext.createNoop(this._systemDataContext),
+					),
+				).then((html) => {
+					dom.innerHTML = html;
+					const routeDoms = findRouteDom(dom);
+					const t = routeDoms.map((r) => this.child!.mount(r, dataContext));
+					instance.unMount = () => {
+						t.forEach((i) => i.unMount?.());
+					};
+				});
 			}
 		}
 		return new WarpRenderInstance(this, dom, instance, fullDataContext);
@@ -148,7 +159,10 @@ export class RenderContext {
 				// 	this.render.renderToString(this.prop, this._child),
 				// );
 				const routeDoms = findRouteDom(dom);
-				routeDoms.forEach((r) => this.child!.hydrate(r, dataContext));
+				const t = routeDoms.map((r) => this.child!.hydrate(r, dataContext));
+				instance.unMount = () => {
+					t.forEach((i) => i.unMount?.());
+				};
 			} else if (this.render.mount) {
 				instance = this.render.mount(
 					dom,
