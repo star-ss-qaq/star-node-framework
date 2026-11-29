@@ -28,7 +28,6 @@ export async function parseInstancesConfig(instances: ServerInstanceConfig[]) {
 	const handles = list.filter((i) => i);
 	async function handle(prop: RequestProp): Promise<ResponseData> {
 		const { url, method, signal, appName } = prop;
-		console.log(appName, url.pathname);
 		if (appName === "sf-web-runtime") {
 			if (url.pathname === "/service-meta") {
 				return {
