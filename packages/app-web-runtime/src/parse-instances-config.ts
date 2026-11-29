@@ -28,6 +28,30 @@ export async function parseInstancesConfig(instances: ServerInstanceConfig[]) {
 	const handles = list.filter((i) => i);
 	async function handle(prop: RequestProp): Promise<ResponseData> {
 		const { url, method, signal, appName } = prop;
+		console.log(appName, url.pathname);
+		if (appName === "sf-web-runtime") {
+			if (url.pathname === "/service-meta") {
+				return {
+					code: 200,
+					header: {},
+					data: new ReadableStream({
+						start(ctrl) {
+							ctrl.enqueue(
+								Buffer.from(
+									JSON.stringify(
+										handles.map((i) => ({
+											name: i.name,
+											meta: i.meta || {},
+										})),
+									),
+								),
+							);
+							ctrl.close();
+						},
+					}),
+				};
+			}
+		}
 		const instance = handles.find(
 			appName
 				? (i) => i.name === appName

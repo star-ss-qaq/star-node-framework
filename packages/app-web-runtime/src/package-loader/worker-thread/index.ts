@@ -77,4 +77,7 @@ export class PackageWorkerThreadLoader extends BasePackageLoader {
 		this.loadingIns.forEach((i) => i.kill());
 		this.loadingIns.clear();
 	}
+	get meta() {
+		return this.activeIns[0]?.meta;
+	}
 }

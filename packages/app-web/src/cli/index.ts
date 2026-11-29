@@ -88,7 +88,7 @@ export function SFWebPlugin({
 			},
 			{
 				import: "@thestarweb/star-framework-app-web",
-				name: ["AddInterceptor"],
+				name: ["AddInterceptor", "AddServerMeta"],
 				side: "server",
 				type: "include",
 				whenDecorator: { enable: true, removeSelfOny: true },

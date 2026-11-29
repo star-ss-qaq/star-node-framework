@@ -25,6 +25,7 @@ import {
 } from "../abort-signal/server.js";
 import { removePrefix } from "../view/utils/remove-prefix.js";
 import { ServerError } from "../error.js";
+import { readServerMeta } from "../meta/index.js";
 
 const textEncoder = new TextEncoder();
 
@@ -175,6 +176,7 @@ export function createServerFactory(object: any) {
 					ctrl.abort();
 				}
 			},
+			meta: readServerMeta(object),
 			// @ts-ignore
 			_rawObject: object,
 		};

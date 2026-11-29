@@ -8,6 +8,7 @@ export interface InitMessage {
 }
 export interface InitdMessage {
 	type: 3;
+	meta?: any;
 }
 export interface RequestMessage {
 	type: 2;

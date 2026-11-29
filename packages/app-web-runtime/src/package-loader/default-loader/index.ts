@@ -11,5 +11,7 @@ export class PackageDefaultLoader extends BasePackageLoader {
 	async onRequest(prop: RequestProp): Promise<ResponseData> {
 		return await this.instance.onRequest(prop);
 	}
-	//
+	get meta() {
+		return this.instance.meta;
+	}
 }

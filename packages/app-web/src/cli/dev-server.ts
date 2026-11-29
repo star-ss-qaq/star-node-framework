@@ -70,6 +70,9 @@ export function devServer(
 			}
 			throw new Error("Function not implemented.");
 		},
+		get meta() {
+			return rawIns?.meta;
+		},
 	};
 	const devInterceptor: Interceptor = (req, next) => {
 		return viteInterceptor(req, next);

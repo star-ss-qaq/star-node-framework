@@ -43,6 +43,14 @@ declare module "@thestarweb/star-framework-app-web" {
 	interface ProjectApi extends APIType {}
 	interface AllApi {
 		self: ProjectApi;
+		"sf-web-runtime": {
+			GET: {
+				"/service-meta": {
+					prop: {};
+					return: { name: string; meta: Record<string, any> }[];
+				};
+			};
+		};
 	}
 }
 type AllUrl<Root extends Record<string, APIType>, M extends Method> = {

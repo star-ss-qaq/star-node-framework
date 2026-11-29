@@ -39,4 +39,6 @@ export interface ResolvedServerInstance {
 	readonly name: string;
 	onRequest: (prop: RequestProp) => Promise<ResponseData>;
 	destroy?(): void;
+
+	readonly meta?: Record<string, any>;
 }

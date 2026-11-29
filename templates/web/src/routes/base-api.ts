@@ -37,7 +37,7 @@ export class BaseApi {
 	@Get("delay")
 	async delay() {
 		await new Promise((r) => setTimeout(r, 10000));
-		return "hello";
+		// return "hello";
 	}
 	@Get("/ttt")
 	ttt() {
@@ -57,9 +57,9 @@ export class BaseApi {
 		const res = getSfRequest().get("test:/test", {});
 		return res;
 	}
-	@Get('ip')
-	ip(@Ip()ip: string){
-		console.log(ip)
+	@Get("ip")
+	ip(@Ip() ip: string) {
+		console.log(ip);
 		return ip;
 	}
 }

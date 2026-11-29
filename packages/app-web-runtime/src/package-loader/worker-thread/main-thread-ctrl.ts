@@ -36,6 +36,7 @@ export class WorkerMainThreadCtrl extends RemoteCallClient {
 	public get version() {
 		return this._version;
 	}
+	meta?: Record<string, any>;
 	load() {
 		this._loading = new Promise((r, reject) => {
 			const worker = new Worker(join(import.meta.dirname, `worker${ext}`), {
@@ -57,6 +58,7 @@ export class WorkerMainThreadCtrl extends RemoteCallClient {
 				switch (message.type) {
 					case 3:
 						this._loading = undefined;
+						this.meta = message.meta;
 						r();
 						this.main.onInsOnline(this);
 						break;

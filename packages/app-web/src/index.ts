@@ -23,3 +23,4 @@ export { createBrowserInstance } from "./browser/index.js";
 export * from "./cli-helper.js";
 export { SFWebRequest, getSfRequest } from "./request/index.js";
 export * from "./error.js";
+export { AddServerMeta } from "./meta/index.js";

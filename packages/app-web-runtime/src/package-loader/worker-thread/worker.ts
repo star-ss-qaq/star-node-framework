@@ -40,7 +40,7 @@ parentPort.on("message", async (message: Message) => {
 				innerCall: (prop: RequestProp) => w.onRequest(prop),
 			});
 			w = new Worker(ins);
-			parentPort!.postMessage({ type: 3 } as InitdMessage);
+			parentPort!.postMessage({ type: 3, meta: ins.meta } as InitdMessage);
 			break;
 		case 2:
 			w!.onConnection(messagePortToConnection(message.port, "worker"));

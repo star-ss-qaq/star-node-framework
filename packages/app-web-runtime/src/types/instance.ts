@@ -12,4 +12,5 @@ export interface ServerInstanceOld {
 }
 export interface ServerInstance {
 	onRequest: (requestProp: RequestProp) => Promise<ResponseData>;
+	readonly meta?: Record<string, any>;
 }
