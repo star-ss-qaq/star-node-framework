@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.4.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-web-runtime%401.3.1...%40thestarweb%2Fstar-framework-web-runtime%401.4.0) (2026-11-29)
+
+### Features
+
+* **app-web:** 支持服务元数据以便不同服务之间互相识别 ([7e21e89](https://github.com/star-ss-qaq/star-node-framework/commit/7e21e89d9ba55f2110cae5e5e8b4e6fc27464ba1))
+
+
 ## [1.3.1](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-web-runtime%401.3.0...%40thestarweb%2Fstar-framework-web-runtime%401.3.1) (2026-11-26)
 
 ### Bug Fixes

@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.4.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.3.2...%40thestarweb%2Fstar-framework-app-web%401.4.0) (2026-11-29)
+
+### Bug Fixes
+
+* **app-web:** 修复由于默认代理没有正确unmount子render，导致layout rerender后子render仍然挂载在之前的element上的问题 ([4c3e3af](https://github.com/star-ss-qaq/star-node-framework/commit/4c3e3af9318766f5ec1bd8a9be937847d63d092d))
+
+### Features
+
+* **app-web:** 优化请求错误的情况 ([b711992](https://github.com/star-ss-qaq/star-node-framework/commit/b711992411bb71ba8d085e4e6ae4932b9da7e644))
+* **app-web:** 优化错误处理 ([081486d](https://github.com/star-ss-qaq/star-node-framework/commit/081486d1b273e0250299165aebb54e95b625cefd))
+* **app-web:** 支持服务元数据以便不同服务之间互相识别 ([7e21e89](https://github.com/star-ss-qaq/star-node-framework/commit/7e21e89d9ba55f2110cae5e5e8b4e6fc27464ba1))
+
+
 ## [1.3.2](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.3.1...%40thestarweb%2Fstar-framework-app-web%401.3.2) (2026-11-26)
 
 ### Bug Fixes
