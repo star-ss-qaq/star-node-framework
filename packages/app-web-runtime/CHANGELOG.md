@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.4.1](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-web-runtime%401.4.0...%40thestarweb%2Fstar-framework-web-runtime%401.4.1) (2026-11-29)
+
+### Bug Fixes
+
+* **app-web-runtime:** 修复带前缀的的站点无法正确访问静态文件的问题 ([3b944b6](https://github.com/star-ss-qaq/star-node-framework/commit/3b944b6acadcdda693389a66847a30dae2c93340))
+
+
 # [1.4.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-web-runtime%401.3.1...%40thestarweb%2Fstar-framework-web-runtime%401.4.0) (2026-11-29)
 
 ### Features

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.4.1](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.4.0...%40thestarweb%2Fstar-framework-app-web%401.4.1) (2026-11-29)
+
+**Note:** Version bump only for package @thestarweb/star-framework-app-web
+
+
+
+
+
 # [1.4.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.3.2...%40thestarweb%2Fstar-framework-app-web%401.4.0) (2026-11-29)
 
 ### Bug Fixes
