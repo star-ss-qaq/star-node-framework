@@ -6,7 +6,7 @@
 </template>
 <script setup lang="ts">
 import { useRequest } from "@thestarweb/star-framework-app-web-vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 
 const i = ref(0);
 
@@ -25,4 +25,11 @@ async function handleRequest() {
 // handleRequest();
 request.get("self:/delay", {});
 request.get("self:/delay", { keepRequest: true });
+onMounted(() => {
+	try {
+		request.get("self:/test-error", {});
+	} catch (e) {
+		console.log(e);
+	}
+});
 </script>

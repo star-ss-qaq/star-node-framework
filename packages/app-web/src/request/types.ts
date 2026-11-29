@@ -2,6 +2,7 @@ import {
 	AllApi,
 	ProjectApi,
 	ResponseWithMeta,
+	ServerError,
 } from "@thestarweb/star-framework-app-web";
 import { Method } from "../route/types.js";
 import { stringify } from "qs";
@@ -108,7 +109,19 @@ export abstract class SFWebRequest<
 					signal,
 					{ ...prop, body },
 				));
-		if (!data.ok) throw new Error();
+		if (!data.ok) {
+			if (data.headers.has("x-sf-server-error-message")) {
+				const e = new ServerError(
+					decodeURI(data.headers.get("x-sf-server-error-message")!),
+					data.status,
+				);
+				if (data.headers.has("x-sf-server-error-name")) {
+					e.name = data.headers.get("x-sf-server-error-name")!;
+				}
+				throw e;
+			}
+			throw new Error();
+		}
 		const t = await data.text();
 		if (t) {
 			return JSON.parse(t);
@@ -116,7 +129,6 @@ export abstract class SFWebRequest<
 		return undefined;
 		// return data.json();
 	}
-
 	async get<P extends AllUrl<All, "GET">>(
 		path: P,
 		prop: UrlToProp<All, "GET", P>["prop"] & UserConfig,
