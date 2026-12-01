@@ -6,13 +6,23 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { useRoute } from "@thestarweb/star-framework-app-web-vue";
-import { ref, watch } from "vue";
+import { useRequest, useRoute } from "@thestarweb/star-framework-app-web-vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 const { code } = defineProps<{ code?: number }>();
 // const r =useRoute();
 // watch(r,()=>{
 //     console.log(r);
 // })
 // console.log(r)
+const request = useRequest();
 const i = ref(0);
+let t: () => void;
+onMounted(() => {
+	t = request.registerErrorHandle((e) => {
+		console.log('请求发生了异常', e);
+	});
+});
+onUnmounted(() => {
+	t();
+});
 </script>

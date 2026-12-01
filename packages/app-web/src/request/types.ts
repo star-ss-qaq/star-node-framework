@@ -75,6 +75,11 @@ type UrlToProp<
 export abstract class SFWebRequest<
 	All extends Record<keyof All, Partial<APIType>> = AllApi,
 > {
+	private resErrorHandles = new Set<(e: Error, res?: Response) => void>();
+	registerErrorHandle(handle: (e: Error, res?: Response) => void) {
+		this.resErrorHandles.add(handle);
+		return () => this.resErrorHandles.delete(handle);
+	}
 	constructor() {}
 	protected abstract handleInnerCall(
 		app: string,
@@ -108,19 +113,23 @@ export abstract class SFWebRequest<
 					new URL(path.substring(index + 2), "sf-inner-call:/"),
 					signal,
 					{ ...prop, body },
-				));
+				)).catch(e=>{
+					this.resErrorHandles.forEach((i) => i(e))
+					throw e;
+				});
 		if (!data.ok) {
+			let e = new Error();
 			if (data.headers.has("x-sf-server-error-message")) {
-				const e = new ServerError(
+				e = new ServerError(
 					decodeURI(data.headers.get("x-sf-server-error-message")!),
 					data.status,
 				);
 				if (data.headers.has("x-sf-server-error-name")) {
 					e.name = data.headers.get("x-sf-server-error-name")!;
 				}
-				throw e;
 			}
-			throw new Error();
+			this.resErrorHandles.forEach((i) => i(e, data));
+			throw e;
 		}
 		const t = await data.text();
 		if (t) {
