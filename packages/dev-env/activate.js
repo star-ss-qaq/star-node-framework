@@ -2,7 +2,7 @@
 import { execSync, spawn, spawnSync } from "child_process";
 import { accessSync, constants } from "fs";
 import { userInfo } from "os";
-import { dirname, join } from "path";
+import { delimiter, dirname, join } from "path";
 import { fileURLToPath } from "url";
 
 if (process.env.SF_DEV) {
@@ -69,7 +69,7 @@ for (var i = 0; i < t.length; i++) {
 				stdio: "inherit",
 				env: {
 					...process.env,
-					PATH: `${fakeNodePath};${process.env.PATH}`,
+					PATH: `${fakeNodePath}${delimiter}${process.env.PATH}`,
 					REL_NODE_PATH: nodePath,
 					FAKE_NODE_JS: viteNodeJS,
 					VITE_CONFIG_FILE: viteConfigFile,
