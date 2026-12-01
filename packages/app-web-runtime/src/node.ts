@@ -2,7 +2,6 @@ import { createServer } from "http";
 import { ServerConfig } from "./types/index.js";
 import { Readable } from "stream";
 import { parseInstancesConfig } from "./parse-instances-config.js";
-import { mergeMatchToReg } from "./utils.js";
 import ipaddr from "ipaddr.js";
 
 export async function createHttpServer(config: ServerConfig) {
