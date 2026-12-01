@@ -6,8 +6,8 @@ export type ServerInstanceConfig =
 	| InlineServer
 	| Parameters<typeof loadPackage>[0];
 
-
 export interface ServerConfig {
+	proxyIp?: string[];
 	instances: ServerInstanceConfig[];
 	port: number;
 }

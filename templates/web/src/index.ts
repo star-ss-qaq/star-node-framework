@@ -8,7 +8,7 @@ import { Inject } from "@thestarweb/star-framework-di";
 import { Route } from "./routes/index.js";
 
 @AddInterceptor((req, next) => {
-	console.log("req:", req.url.href, req.body, req.context.ip);
+	console.log("req:", req.url.href, req.body, req.context.ip, req.context.ipNoProxy);
 	return next(req);
 })
 @AddServerMeta("test", {

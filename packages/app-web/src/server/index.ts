@@ -42,6 +42,7 @@ export function createServerFactory(object: any) {
 				header: reqHeader,
 				body: rawBody,
 				signal,
+				ipNoProxy,
 				ip,
 				context,
 			}: RequestProp) {
@@ -134,7 +135,7 @@ export function createServerFactory(object: any) {
 								method: method as Method,
 								route,
 								param: route.params,
-								context: { ...context, ip },
+								context: { ...context, ip, ipNoProxy },
 							});
 							let res: ReadableStream | null;
 							if (data instanceof ReadableStream) {

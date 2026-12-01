@@ -13,6 +13,7 @@ export type Method = "GET" | "POST" | "PUT" | "DELETE" | "WS" | "OPTION";
 
 export interface RequestProp {
 	ip: string;
+	ipNoProxy: string;
 	port: number;
 	method: Method;
 	url: URL;

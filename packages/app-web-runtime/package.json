@@ -18,6 +18,7 @@
 	},
 	"dependencies": {
 		"@deepkit/type": "^1.0.19",
+		"ipaddr.js": "^2.5.0",
 		"quico": "^0.8.0",
 		"tslib": "^2.8.1"
 	},

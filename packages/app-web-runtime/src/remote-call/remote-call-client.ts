@@ -58,6 +58,7 @@ export abstract class RemoteCallClient {
 		body,
 		signal,
 		appName = "",
+		ipNoProxy,
 		ip,
 		port
 	}: RequestProp) {
@@ -73,6 +74,7 @@ export abstract class RemoteCallClient {
 				header,
 				context,
 				appName,
+				ipNoProxy,
 				ip,
 				port,
 			}),

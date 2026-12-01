@@ -21,6 +21,7 @@ export class ServerSideRequest extends SFWebRequest {
 		url: URL,
 		signal: AbortSignal | undefined,
 		prop: Prop,
+		widthIp: string = '127.0.0.1'
 	) {
 		const res = await (
 			app === "self" ? this.serverIns.onRequest : this.innerCall
@@ -41,6 +42,7 @@ export class ServerSideRequest extends SFWebRequest {
 			signal: signal || new AbortController().signal,
 			ip: "127.0.0.1",
 			port: 0,
+			ipNoProxy: widthIp,
 		});
 		const reader = res.data?.getReader();
 		return new Response(
