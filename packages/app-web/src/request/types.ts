@@ -18,6 +18,10 @@ export interface UserConfig {
 	 * 默认请求在离开页面（对于前端）或接口响应结束（对于后端）时会取消请求，如果需要保持请求则需要将其设置为true
 	 */
 	keepRequest?: boolean;
+	/**
+	 * 如果需要转发IP的话，仅限server内调用有效，从前端发起时无效
+	 */
+	withIp?: string;
 }
 export interface UserProp extends UserConfig {
 	body?: string;
@@ -30,6 +34,7 @@ export interface Prop {
 	query?: any;
 	header?: Record<string, string>;
 	param?: any;
+	withIp?: string;
 }
 interface ApiDefine {
 	prop: Prop;
@@ -102,21 +107,23 @@ export abstract class SFWebRequest<
 		let signal = prop.keepRequest ? undefined : getRequestAbortSignal();
 		if (prop.signal)
 			signal = signal ? mergeAbortSignal(signal, prop.signal) : prop.signal;
-		const data = await (service === "https" || service === "http"
-			? fetch(path, {
-					...prop,
-					body,
-				})
-			: this.handleInnerCall(
-					service,
-					method,
-					new URL(path.substring(index + 2), "sf-inner-call:/"),
-					signal,
-					{ ...prop, body },
-				)).catch(e=>{
-					this.resErrorHandles.forEach((i) => i(e))
-					throw e;
-				});
+		const data = await (
+			service === "https" || service === "http"
+				? fetch(path, {
+						...prop,
+						body,
+					})
+				: this.handleInnerCall(
+						service,
+						method,
+						new URL(path.substring(index + 2), "sf-inner-call:/"),
+						signal,
+						{ ...prop, body },
+					)
+		).catch((e) => {
+			this.resErrorHandles.forEach((i) => i(e));
+			throw e;
+		});
 		if (!data.ok) {
 			let e = new Error();
 			if (data.headers.has("x-sf-server-error-message")) {
@@ -138,28 +145,17 @@ export abstract class SFWebRequest<
 		return undefined;
 		// return data.json();
 	}
-	async get<P extends AllUrl<All, "GET">>(
-		path: P,
-		prop: UrlToProp<All, "GET", P>["prop"] & UserConfig,
-	): Promise<UrlToProp<All, "GET", P>["return"]> {
-		return await this._request("GET", path, prop);
+	private createCall<T extends "GET" | "POST" | "PUT" | "DELETE">(method: T) {
+		const _this = this;
+		return async function <P extends AllUrl<All, T>>(
+			path: P,
+			prop: UrlToProp<All, T, P>["prop"] & UserConfig,
+		): Promise<UrlToProp<All, T, P>["return"]> {
+			return await _this._request(method, path, prop);
+		};
 	}
-	async post<P extends AllUrl<All, "POST">>(
-		path: P,
-		prop: UrlToProp<All, "POST", P>["prop"] & UserConfig,
-	): Promise<UrlToProp<All, "POST", P>["return"]> {
-		return await this._request("POST", path as string, prop);
-	}
-	async put<P extends AllUrl<All, "PUT">>(
-		path: P,
-		prop: UrlToProp<All, "PUT", P>["prop"] & UserConfig,
-	): Promise<UrlToProp<All, "PUT", P>["return"]> {
-		return await this._request("PUT", path as string, prop);
-	}
-	async delete<P extends AllUrl<All, "DELETE">>(
-		path: P,
-		prop: UrlToProp<All, "DELETE", P>["prop"] & UserConfig,
-	): Promise<UrlToProp<All, "DELETE", P>["return"]> {
-		return await this._request("PUT", path as string, prop);
-	}
+	get = this.createCall("GET");
+	post = this.createCall("POST");
+	put = this.createCall("PUT");
+	delete = this.createCall("DELETE");
 }
