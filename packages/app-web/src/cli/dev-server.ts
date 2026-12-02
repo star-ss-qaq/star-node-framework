@@ -55,6 +55,12 @@ export function devServer(
 		root: process.cwd(),
 		static: "",
 		indexHtml: html,
+		get name(){
+			return packageName;
+		},
+		get version(){
+			return 'in dev'
+		},
 		innerCall: function (prop: RequestProp): Promise<ResponseData> {
 			return handleRef.value(prop);
 		},
@@ -62,7 +68,9 @@ export function devServer(
 	let rawIns: ServerInstance | undefined;
 	const ins: ResolvedServerInstance = {
 		...context,
-		name: "default",
+		get name(){
+			return packageName;
+		},
 		matchRequest: {},
 		onRequest: function (prop: RequestProp): Promise<ResponseData> {
 			if (rawIns) {

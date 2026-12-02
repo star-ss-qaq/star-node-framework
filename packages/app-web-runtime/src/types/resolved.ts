@@ -1,4 +1,6 @@
 export interface ServerRuntimeContext {
+	name: string;
+	version: string;
 	root: string;
 	static: string;
 	indexHtml: string;
@@ -7,6 +9,8 @@ export interface ServerRuntimeContext {
 
 export interface RequestContext {
 	prefix: string;
+	caller?: string;
+	appPath: string;
 }
 
 export type Method = "GET" | "POST" | "PUT" | "DELETE" | "WS" | "OPTION";

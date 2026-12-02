@@ -53,6 +53,9 @@ export abstract class BasePackageLoader implements ResolvedServerInstance {
 	public get name() {
 		return this._config.name || this._packageInfo.name;
 	}
+	public get version() {
+		return  this._packageInfo.version;
+	}
 	get mainPath() {
 		return this._mainPath;
 	}
@@ -82,6 +85,8 @@ export abstract class BasePackageLoader implements ResolvedServerInstance {
 			static: browserDir,
 			indexHtml: await readFile(join(browserDir, "index.html"), "utf-8"),
 			innerCall: this.innerCall,
+			name: this.name,
+			version: this.version,
 		};
 		if (!this._running) return;
 		this.staticFilePath = browserDir;

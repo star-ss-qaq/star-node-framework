@@ -45,7 +45,7 @@ export async function createHttpServer(config: ServerConfig) {
 			url,
 			header: req.headers,
 			body: Readable.toWeb(req) as any,
-			context: { prefix: "/" },
+			context: { prefix: "/", appPath: '/' },
 			signal,
 			ipNoProxy: ipNoProxy.toString(),
 			ip: req.socket.remoteAddress || "127.0.0.1",

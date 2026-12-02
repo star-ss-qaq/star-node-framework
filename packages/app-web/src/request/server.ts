@@ -2,6 +2,7 @@ import {
 	RequestProp,
 	ResponseData,
 	ServerInstance,
+	ServerRuntimeContext,
 } from "@thestarweb/star-framework-web-runtime";
 import { Method } from "../route/types.js";
 import { Prop, SFWebRequest } from "./types.js";
@@ -11,7 +12,8 @@ const textEncoder = new TextEncoder();
 export class ServerSideRequest extends SFWebRequest {
 	constructor(
 		private serverIns: ServerInstance,
-		private innerCall: (prop: RequestProp) => Promise<ResponseData>,
+		private context: ServerRuntimeContext
+		// private innerCall: (prop: RequestProp) => Promise<ResponseData>,
 	) {
 		super();
 	}
@@ -23,12 +25,12 @@ export class ServerSideRequest extends SFWebRequest {
 		prop: Prop,
 	) {
 		const res = await (
-			app === "self" ? this.serverIns.onRequest : this.innerCall
+			app === "self" ? this.serverIns.onRequest : this.context.innerCall
 		)({
 			method,
 			url,
 			header: prop.header || {},
-			context: { prefix: "/" },
+			context: { prefix: "/", appPath: url.pathname, caller: this.context.name },
 			appName: app,
 			body: new ReadableStream({
 				start(ctrl) {

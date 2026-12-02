@@ -23,7 +23,6 @@ import {
 	getRequestAbortSignal,
 	runWithSignal,
 } from "../abort-signal/server.js";
-import { removePrefix } from "../view/utils/remove-prefix.js";
 import { ServerError } from "../error.js";
 import { readServerMeta } from "../meta/index.js";
 
@@ -55,10 +54,7 @@ export function createServerFactory(object: any) {
 								typeof url === "string"
 									? new URL(url, "http://127.0.0.1/")
 									: url;
-							const pathNameWithoutPrefix = removePrefix(
-								urlObj.pathname,
-								context.prefix,
-							);
+							const pathNameWithoutPrefix = context.appPath;
 							const route = routes(method as Method, pathNameWithoutPrefix);
 
 							const interceptors: Interceptor[] = route.allRoute.flatMap(
@@ -181,7 +177,7 @@ export function createServerFactory(object: any) {
 			// @ts-ignore
 			_rawObject: object,
 		};
-		setSfRequest(new ServerSideRequest(ins, context.innerCall));
+		setSfRequest(new ServerSideRequest(ins, context));
 		return ins;
 	};
 }

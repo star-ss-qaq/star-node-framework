@@ -63,8 +63,13 @@ export async function parseInstancesConfig(instances: ServerInstanceConfig[]) {
 							const p = i.matchRequest.prefix.exec(pathName);
 							if (!p) return false;
 							prop.context.prefix = p[0];
+							prop.context.appPath = url.pathname.substring(p[0].length);
+							if (!prop.context.appPath.startsWith("/")) {
+								prop.context.appPath = "/" + prop.context.appPath;
+							}
 						} else {
 							prop.context.prefix = "/";
+							prop.context.appPath = url.pathname;
 						}
 						return true;
 					},
@@ -75,10 +80,7 @@ export async function parseInstancesConfig(instances: ServerInstanceConfig[]) {
 				!url.pathname.includes("./") &&
 				instance.staticFilePath
 			) {
-				const path = join(
-					instance.staticFilePath,
-					url.pathname.substring(prop.context.prefix.length),
-				);
+				const path = join(instance.staticFilePath, prop.context.appPath);
 				try {
 					const s = await stat(path);
 					if (s.isFile()) {
