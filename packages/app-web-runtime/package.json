@@ -1,6 +1,6 @@
 {
 	"name": "@thestarweb/star-framework-web-runtime",
-	"version": "1.4.1",
+	"version": "1.5.0",
 	"description": "Star Framework Web App",
 	"main": "dist/index.js",
 	"types": "src/index.ts",

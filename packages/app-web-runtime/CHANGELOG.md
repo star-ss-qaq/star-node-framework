@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.5.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-web-runtime%401.4.1...%40thestarweb%2Fstar-framework-web-runtime%401.5.0) (2026-12-02)
+
+### Bug Fixes
+
+* 支持且有限读取过滤掉代理之后的IP ([417ce44](https://github.com/star-ss-qaq/star-node-framework/commit/417ce4449d255a1e6ee45b66fb13d9ff002adad7))
+
+### Features
+
+* 优化服务身份信息 ([cd829b2](https://github.com/star-ss-qaq/star-node-framework/commit/cd829b237339d3b661357e72286307b0437b2546))
+
+
 ## [1.4.1](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-web-runtime%401.4.0...%40thestarweb%2Fstar-framework-web-runtime%401.4.1) (2026-11-29)
 
 ### Bug Fixes

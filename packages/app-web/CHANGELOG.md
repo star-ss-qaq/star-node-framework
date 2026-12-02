@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.5.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.4.1...%40thestarweb%2Fstar-framework-app-web%401.5.0) (2026-12-02)
+
+### Bug Fixes
+
+* 支持且有限读取过滤掉代理之后的IP ([417ce44](https://github.com/star-ss-qaq/star-node-framework/commit/417ce4449d255a1e6ee45b66fb13d9ff002adad7))
+
+### Features
+
+* request增加错误拦截功能 ([095a21e](https://github.com/star-ss-qaq/star-node-framework/commit/095a21e2565b05ae523cc51e59677cfe6903215d))
+* 优化服务身份信息 ([cd829b2](https://github.com/star-ss-qaq/star-node-framework/commit/cd829b237339d3b661357e72286307b0437b2546))
+* 支持服务内部传递IP ([f04fa66](https://github.com/star-ss-qaq/star-node-framework/commit/f04fa666f9338a3f1f4c09ef57543b07cd582911))
+
+
 ## [1.4.1](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.4.0...%40thestarweb%2Fstar-framework-app-web%401.4.1) (2026-11-29)
 
 **Note:** Version bump only for package @thestarweb/star-framework-app-web
