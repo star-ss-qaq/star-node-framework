@@ -83,6 +83,11 @@ export const clientRender = async (routes: ReturnType<typeof parseRoute>) => {
 		if (target.download || target.target || ev.defaultPrevented) return;
 		const rawHref = target.getAttribute("href");
 		if (!rawHref || rawHref.startsWith("#")) return;
+		if (
+			target.origin !== location.origin ||
+			!target.pathname.startsWith(config.prefix)
+		)
+			return;
 		const route = routes("GET", target.pathname);
 		if (route.finalRoute) {
 			history.pushState(null, "", target.href.substring(target.origin.length));
