@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.13](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-cli%401.1.12...%40thestarweb%2Fstar-framework-cli%401.1.13) (2026-12-08)
+
+### Bug Fixes
+
+* unix执行权限 ([21799ea](https://github.com/star-ss-qaq/star-node-framework/commit/21799ea0d2c69ab347db17969f4462bd86311601))
+
+
 ## [1.1.12](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-cli%401.1.11...%40thestarweb%2Fstar-framework-cli%401.1.12) (2026-11-26)
 
 ### Bug Fixes

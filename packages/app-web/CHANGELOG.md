@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.6.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.5.0...%40thestarweb%2Fstar-framework-app-web%401.6.0) (2026-12-08)
+
+### Bug Fixes
+
+* 解决replaceState没有被监听的问题并支持重新导出重新匹配路有及参数的方法（主要用于刷新数据） ([949d627](https://github.com/star-ss-qaq/star-node-framework/commit/949d62788c9fd32bfb0ba7bef74b30bcd27651e6))
+
+### Features
+
+* 解决跨项目跳转被错误拦截的问题 ([8cee1f4](https://github.com/star-ss-qaq/star-node-framework/commit/8cee1f49089ff2ced715e83aaffa79eda658d8e8))
+
+
 # [1.5.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.4.1...%40thestarweb%2Fstar-framework-app-web%401.5.0) (2026-12-02)
 
 ### Bug Fixes
