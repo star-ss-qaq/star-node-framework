@@ -19,6 +19,11 @@ function listenerRoute(callback: () => void) {
 		rawPush.call(history, data, un, url);
 		if (url) setTimeout(callback);
 	};
+	const rawReplace = history.replaceState;
+	history.replaceState = (data, un, url) => {
+		rawReplace.call(history, data, un, url);
+		if (url) setTimeout(callback);
+	};
 	window.addEventListener("popstate", () => {
 		setTimeout(callback);
 	});
@@ -27,7 +32,10 @@ function listenerRoute(callback: () => void) {
 function handleMeta(meta: ViewMeta) {
 	document.title = meta.title;
 }
-
+let _reconcileMatchedRoute: (() => Promise<void>) | undefined = undefined;
+export async function reconcileMatchedRoute() {
+	await _reconcileMatchedRoute?.();
+}
 export const clientRender = async (routes: ReturnType<typeof parseRoute>) => {
 	const { config, pageData } = (window as any)[ssrToBrowserDataKey];
 	delete (window as any)[ssrToBrowserDataKey];
@@ -63,7 +71,7 @@ export const clientRender = async (routes: ReturnType<typeof parseRoute>) => {
 		() => new ResponseWithMeta(pageData.data, pageData),
 	);
 	handleMeta(context.meta);
-	listenerRoute(async () => {
+	async function reconcileMatchedRoute() {
 		abortCtrl.abort();
 		abortCtrl = new AbortController();
 		setRequestAbortSignal(abortCtrl.signal);
@@ -76,6 +84,10 @@ export const clientRender = async (routes: ReturnType<typeof parseRoute>) => {
 		const c = await updateRootRenderContext(context, route, getData);
 		handleMeta(c.meta);
 		LoadingProgress.instance.end();
+	}
+	_reconcileMatchedRoute = reconcileMatchedRoute;
+	listenerRoute(async () => {
+		reconcileMatchedRoute();
 	});
 	const addedEl = new WeakSet<HTMLAnchorElement>();
 	function handleAClick(this: HTMLAnchorElement, ev: MouseEvent) {

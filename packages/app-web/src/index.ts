@@ -15,6 +15,7 @@ export {
 	type RenderDataContext,
 	SFDataContext,
 	SFRawDataContext,
+	reconcileMatchedRoute,
 } from "./view/index.js";
 // @side-only server
 export { createServerFactory } from "./server/index.js";
