@@ -202,7 +202,7 @@ export class ParamMetaHelper<
 				currentType,
 				path,
 				paramRawMeta.path,
-				!p.optional,
+				!p.optional && !p.default,
 			);
 			meta[paramRawMeta.from]!.required ||= !p.optional;
 		});
