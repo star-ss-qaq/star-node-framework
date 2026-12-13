@@ -26,8 +26,14 @@ import {
 } from "../abort-signal/server.js";
 import { ServerError } from "../error.js";
 import { readServerMeta } from "../meta/index.js";
+import { AsyncLocalStorage } from "async_hooks";
 
 const textEncoder = new TextEncoder();
+
+const reqStorage = new AsyncLocalStorage<CallProp>();
+export function getRequestProp() {
+	return reqStorage.getStore();
+}
 
 export function createServerFactory(object: any) {
 	setRequestAbortSignalFn(getRequestAbortSignal);
@@ -147,11 +153,7 @@ export function createServerFactory(object: any) {
 							const handle = interceptors.reduceRight<
 								(prop: CallProp) => ResponseWithMeta | Promise<ResponseWithMeta>
 							>((next, handle) => (req) => handle(req, next), call);
-							const {
-								data,
-								code = 200,
-								header = {},
-							} = await handle({
+							const prop: CallProp = {
 								body,
 								header: reqHeader,
 								query: parse(urlObj.search.substring(1)),
@@ -160,7 +162,12 @@ export function createServerFactory(object: any) {
 								route,
 								param: route.params,
 								context: { ...context, ip, ipNoProxy },
-							});
+							};
+							const {
+								data,
+								code = 200,
+								header = {},
+							} = await reqStorage.run(prop, handle, prop);
 							let res: ReadableStream | null;
 							if (method === "WS") {
 								if (data instanceof ReadableStream) {
