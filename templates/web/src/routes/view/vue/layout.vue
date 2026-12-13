@@ -6,6 +6,7 @@
 	</div>
 </template>
 <script setup lang="ts">
+import { getUA } from "@thestarweb/star-framework-app-web";
 import { useRequest, useRoute } from "@thestarweb/star-framework-app-web-vue";
 import { onMounted, onUnmounted, ref, watch } from "vue";
 const { code } = defineProps<{ code?: number }>();
@@ -22,6 +23,7 @@ onMounted(() => {
 		console.log('请求发生了异常', e);
 	});
 });
+console.log(111, getUA());
 onUnmounted(() => {
 	t();
 });

@@ -16,6 +16,7 @@ export {
 	SFDataContext,
 	SFRawDataContext,
 	reconcileMatchedRoute,
+	getUA,
 } from "./view/index.js";
 // @side-only server
 export { createServerFactory, getRequestProp } from "./server/index.js";
