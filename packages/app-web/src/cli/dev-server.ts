@@ -18,6 +18,7 @@ import {
 import { dumpRouteType } from "../server/dump-api-type.js";
 import { isAbsolute, join } from "path";
 import { handleRef } from "@thestarweb/star-framework-web-runtime";
+import { ResponseWithMeta } from "../return-types/response-with-meta.js";
 
 export interface DevServerConfig extends Partial<ServerConfig> {
 	/**
@@ -55,11 +56,11 @@ export function devServer(
 		root: process.cwd(),
 		static: "",
 		indexHtml: html,
-		get name(){
+		get name() {
 			return packageName;
 		},
-		get version(){
-			return 'in dev'
+		get version() {
+			return "in dev";
 		},
 		innerCall: function (prop: RequestProp): Promise<ResponseData> {
 			return handleRef.value(prop);
@@ -68,11 +69,11 @@ export function devServer(
 	let rawIns: ServerInstance | undefined;
 	const ins: ResolvedServerInstance = {
 		...context,
-		get name(){
+		get name() {
 			return packageName;
 		},
 		matchRequest: {},
-		onRequest: function (prop: RequestProp): Promise<ResponseData> {
+		onRequest: async function (prop: RequestProp): Promise<ResponseData> {
 			if (rawIns) {
 				return rawIns.onRequest(prop);
 			}
@@ -82,8 +83,37 @@ export function devServer(
 			return rawIns?.meta;
 		},
 	};
-	const devInterceptor: Interceptor = (req, next) => {
-		return viteInterceptor(req, next);
+	const allWs = new Set<WritableStreamDefaultWriter>();
+	const devInterceptor: Interceptor = async (req, next) => {
+		try {
+			if (req.method === "WS" && req.context.appPath === "/") {
+				//req.url.searchParams.get("token") === _vite.config.webSocketToken
+				// 接管ws连接支持热更新
+				const { readable, writable } = new TransformStream({
+					// @ts-ignore
+					cancel() {
+						allWs.delete(writer);
+					},
+				});
+				const writer = writable.getWriter();
+				allWs.add(writer);
+				return new ResponseWithMeta(readable);
+			}
+			// 请求文件 参考vite仓库packages\vite\src\node\server\middlewares\transform.ts
+			const res = await _vite.environments[
+				getEnvironmentName("sf-web", "browser")
+			].transformRequest(
+				req.context.appPath.replace(/^\/@id\//, "").replace(/^__x00__/, "\0") +
+					req.url.search,
+			);
+			if (res) {
+				return new ResponseWithMeta(res.code, {
+					header: { "content-type": "text/javascript" },
+				});
+			}
+		} catch {}
+		return next(req);
+		// return viteInterceptor(req, next);
 	};
 	function handleIns(obj: any) {
 		addInterceptor(devInterceptor, obj._rawObject);
@@ -105,8 +135,16 @@ export function devServer(
 	}
 	return {
 		async onViteServerInited(vite) {
+			vite.environments[getEnvironmentName("sf-web", "browser")].hot.send = (
+				ev: any,
+			) => {
+				// 将env的更新事件通过ws转发给浏览器
+				// vite.ws.send(ev);// 自带ws通道，这里不用
+				const data = JSON.stringify(ev);
+				allWs.forEach((ws) => ws.write(data));
+			};
 			viteInterceptor = middlewareToInterceptor(vite.middlewares);
-			// TODO 暂时像用这种“硬核”方式让middlewares使用特定环境
+			// TODO 暂时像用这种“硬核”方式让middlewares使用特定环境，其他工作已经完成接管，还需要接管transformIndexHtml
 			vite.environments.client =
 				vite.environments[getEnvironmentName("sf-web", "browser")];
 			_vite = vite;

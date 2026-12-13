@@ -181,8 +181,10 @@ export function createServerFactory(object: any) {
 											}
 										},
 									});
-								} else {
+								} else if (data) {
 									throw new Error("ws must return ReadableStream");
+								} else {
+									res = null;
 								}
 							} else if (data instanceof ReadableStream) {
 								res = data;

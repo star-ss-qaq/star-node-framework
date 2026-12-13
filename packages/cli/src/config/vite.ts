@@ -91,6 +91,7 @@ export async function loadViteConfig() {
 		environments: customEnvironment,
 		// @ts-ignore
 		input: "sf:main",
+		server: { ws: false },
 		build: {
 			rolldownOptions: {
 				treeshake: {

@@ -94,21 +94,32 @@ export function SFWebPlugin({
 				whenDecorator: { enable: true, removeSelfOny: true },
 			},
 		],
-		vitePlugin: {
-			name: "sf-web-html",
-			resolveId: {
-				filter: { id: /^index\.html$/ },
-				async handler(id) {
-					return "index.html";
+		vitePlugin: [
+			{
+				name: "sf-web-html",
+				resolveId: {
+					filter: { id: /^index\.html$/ },
+					async handler(id) {
+						return "index.html";
+					},
+				},
+				load: {
+					filter: { id: /^index\.html$/ },
+					handler(id) {
+						return html;
+					},
 				},
 			},
-			load: {
-				filter: { id: /^index\.html$/ },
-				handler(id) {
-					return html;
+			{
+				name: "vite-ws-port",
+				transform: {
+					filter: { id: /vite\/dist\/client\/client.mjs(\?.+)?$/ },
+					handler: (code) => {
+						return code.replace("__HMR_PORT__", "null");
+					},
 				},
 			},
-		},
+		],
 		async onAllModeBuildEnd(modes, res) {
 			const configFile = join(fullUnpackDistPath, "package-info.json");
 			console.log("正在写入包信息");
