@@ -69,7 +69,7 @@ export function SFWebPlugin({
 		sideOnlyConfig: [
 			{
 				import: "@thestarweb/star-framework-app-web",
-				name: ["Get", "Post", "Put", "Delete"],
+				name: ["Get", "Post", "Put", "Delete", "Ws"],
 				side: "server",
 				type: "include",
 				whenMethodDeclaration: {

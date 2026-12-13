@@ -1,6 +1,6 @@
 import { ViewInfo } from "../view/index.js";
 
-export type Method = "GET" | "POST" | "PUT" | "DELETE";
+export type Method = "GET" | "POST" | "PUT" | "DELETE" | "WS";
 export interface CommonRouteOption {}
 export interface GetRouteOption {
 	view: ViewInfo;

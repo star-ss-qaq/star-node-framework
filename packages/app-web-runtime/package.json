@@ -20,11 +20,13 @@
 		"@deepkit/type": "^1.0.19",
 		"ipaddr.js": "^2.5.0",
 		"quico": "^0.8.0",
-		"tslib": "^2.8.1"
+		"tslib": "^2.8.1",
+		"ws": "^8.23.2"
 	},
 	"devDependencies": {
 		"@deepkit/type-compiler": "^1.0.0",
 		"@types/node": "^26.0.1",
+		"@types/ws": "^8.18.2",
 		"ts-patch": "^4.0.1",
 		"typescript": "^6.0.3",
 		"vitest": "^4.1.9"

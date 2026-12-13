@@ -1,4 +1,4 @@
-export { Get, Post, Put, Delete, SubRoute } from "./route/index.js";
+export { Get, Post, Put, Delete, Ws, SubRoute } from "./route/index.js";
 export { Body, Query, Header, Param, Ip, Context } from "./params/index.js";
 // @side-only server
 export { SFWebPlugin } from "./cli/index.js";

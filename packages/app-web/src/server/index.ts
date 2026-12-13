@@ -10,6 +10,7 @@ import {
 	RequestProp,
 	ServerInstance,
 	ServerRuntimeContext,
+	WsMessageType,
 } from "@thestarweb/star-framework-web-runtime";
 import { Method } from "../route/types.js";
 import { JSONBody } from "./body/json.js";
@@ -96,11 +97,38 @@ export function createServerFactory(object: any) {
 										propertyKey,
 									);
 									if (paramType.types.body) {
-										for (const h of handles) {
-											const handle = h(reqHeader, paramType.types.body.type);
-											if (handle) {
-												body = await handle(rawBody);
-												break;
+										if (method === "WS") {
+											const reader = rawBody.getReader();
+											body = new ReadableStream({
+												async pull(c) {
+													const { value, done } = await reader.read();
+													if (done) {
+														c.close();
+														return;
+													}
+													if (value) {
+														switch (value[0]) {
+															case WsMessageType.TEXT: {
+																const { value: v2 } = await reader.read();
+																c.enqueue(v2!.toString());
+																break;
+															}
+															case WsMessageType.BINARY: {
+																const { value: v2 } = await reader.read();
+																c.enqueue(v2!);
+																break;
+															}
+														}
+													}
+												},
+											});
+										} else {
+											for (const h of handles) {
+												const handle = h(reqHeader, paramType.types.body.type);
+												if (handle) {
+													body = await handle(rawBody);
+													break;
+												}
 											}
 										}
 									}
@@ -134,7 +162,29 @@ export function createServerFactory(object: any) {
 								context: { ...context, ip, ipNoProxy },
 							});
 							let res: ReadableStream | null;
-							if (data instanceof ReadableStream) {
+							if (method === "WS") {
+								if (data instanceof ReadableStream) {
+									const reader = data.getReader();
+									res = new ReadableStream({
+										async pull(c) {
+											const { value, done } = await reader.read();
+											if (done) {
+												c.close();
+												return;
+											}
+											if (typeof value === "string") {
+												c.enqueue(new Uint8Array([WsMessageType.TEXT]));
+												c.enqueue(Buffer.from(value));
+											} else {
+												c.enqueue(new Uint8Array([WsMessageType.BINARY]));
+												c.enqueue(value);
+											}
+										},
+									});
+								} else {
+									throw new Error("ws must return ReadableStream");
+								}
+							} else if (data instanceof ReadableStream) {
 								res = data;
 							} else if (data instanceof TransformStream) {
 								res = data.readable;
@@ -144,7 +194,10 @@ export function createServerFactory(object: any) {
 								res = Readable.toWeb(data) as ReadableStream;
 							} else if (data === null || typeof data === "undefined") {
 								res = null;
-							} else if (header["content-type"]?.includes?.("text")) {
+							} else if (
+								header["content-type"]?.includes?.("text") ||
+								typeof data === "string"
+							) {
 								res = new ReadableStream({
 									start(ctrl) {
 										ctrl.enqueue(textEncoder.encode(data?.toString() || ""));
@@ -169,8 +222,9 @@ export function createServerFactory(object: any) {
 							};
 						},
 					);
-				} finally {
+				} catch (e) {
 					ctrl.abort();
+					throw e;
 				}
 			},
 			meta: readServerMeta(object),

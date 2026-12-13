@@ -32,6 +32,7 @@ export const Get = routeMetadata.route("GET");
 export const Post = routeMetadata.route("POST");
 export const Put = routeMetadata.route("PUT");
 export const Delete = routeMetadata.route("DELETE");
+export const Ws = routeMetadata.route("WS");
 export const SubRoute = routeMetadata.subRoute.bind(routeMetadata);
 
 export function getFlatRoute(obj: object) {
