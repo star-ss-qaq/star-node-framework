@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.7.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.6.0...%40thestarweb%2Fstar-framework-app-web%401.7.0) (2026-12-13)
+
+### Bug Fixes
+
+* 接管vite的ws服务，修复热更新问题&不再使用vite导出的中间件，只返回模块避免不必要的副作用 ([8ddeeec](https://github.com/star-ss-qaq/star-node-framework/commit/8ddeeece31b404b65b8943729d58708291f7daa4))
+
+### Features
+
+* 增加websocket支持 ([34bfaf9](https://github.com/star-ss-qaq/star-node-framework/commit/34bfaf9b25a1cd59f1fa9b17b4acf344ad9e04c6))
+* 增加统一UA获取 ([0394a4e](https://github.com/star-ss-qaq/star-node-framework/commit/0394a4e7de7170cbb7b13db1d5da1bc6cca5aff9))
+* 增加请求上下文 ([badc6c3](https://github.com/star-ss-qaq/star-node-framework/commit/badc6c30caf1806a9c1d2e7202fa322f5d97eb7e))
+
+
 # [1.6.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.5.0...%40thestarweb%2Fstar-framework-app-web%401.6.0) (2026-12-08)
 
 ### Bug Fixes

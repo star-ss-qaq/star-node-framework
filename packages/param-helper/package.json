@@ -1,6 +1,6 @@
 {
 	"name": "@thestarweb/star-framework-param-helper",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"description": "Star Node Framework Param Helper",
 	"main": "dist/index.js",
 	"types": "src/index.ts",

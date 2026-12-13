@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.6.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-web-runtime%401.5.0...%40thestarweb%2Fstar-framework-web-runtime%401.6.0) (2026-12-13)
+
+### Features
+
+* 增加websocket支持 ([34bfaf9](https://github.com/star-ss-qaq/star-node-framework/commit/34bfaf9b25a1cd59f1fa9b17b4acf344ad9e04c6))
+
+
 # [1.5.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-web-runtime%401.4.1...%40thestarweb%2Fstar-framework-web-runtime%401.5.0) (2026-12-02)
 
 ### Bug Fixes
