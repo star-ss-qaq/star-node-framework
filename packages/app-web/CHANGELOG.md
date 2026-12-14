@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.7.1](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.7.0...%40thestarweb%2Fstar-framework-app-web%401.7.1) (2026-12-14)
+
+### Bug Fixes
+
+* 修复node端获取错误UA的问题 ([43bd0bf](https://github.com/star-ss-qaq/star-node-framework/commit/43bd0bf4f5a46ca8e7ff3c2588d232925a426c60))
+
+
 # [1.7.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.6.0...%40thestarweb%2Fstar-framework-app-web%401.7.0) (2026-12-13)
 
 ### Bug Fixes

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.15](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-cli%401.1.14...%40thestarweb%2Fstar-framework-cli%401.1.15) (2026-12-14)
+
+**Note:** Version bump only for package @thestarweb/star-framework-cli
+
+
+
+
+
 ## [1.1.14](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-cli%401.1.13...%40thestarweb%2Fstar-framework-cli%401.1.14) (2026-12-13)
 
 ### Bug Fixes
