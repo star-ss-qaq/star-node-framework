@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.6](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-param-helper%401.0.5...%40thestarweb%2Fstar-framework-param-helper%401.0.6) (2026-12-13)
+
+### Bug Fixes
+
+* 有默认值时，参数设置为不必填 ([7031c3c](https://github.com/star-ss-qaq/star-node-framework/commit/7031c3ccb680bca2a4777a94591e1645ff402499))
+
+
 ## [1.0.5](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-param-helper%401.0.4...%40thestarweb%2Fstar-framework-param-helper%401.0.5) (2026-11-25)
 
 **Note:** Version bump only for package @thestarweb/star-framework-param-helper

@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.14](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-cli%401.1.13...%40thestarweb%2Fstar-framework-cli%401.1.14) (2026-12-13)
+
+### Bug Fixes
+
+* 接管vite的ws服务，修复热更新问题&不再使用vite导出的中间件，只返回模块避免不必要的副作用 ([8ddeeec](https://github.com/star-ss-qaq/star-node-framework/commit/8ddeeece31b404b65b8943729d58708291f7daa4))
+
+
 ## [1.1.13](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-cli%401.1.12...%40thestarweb%2Fstar-framework-cli%401.1.13) (2026-12-08)
 
 ### Bug Fixes

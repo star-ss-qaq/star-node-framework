@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.7](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web-vue%401.1.6...%40thestarweb%2Fstar-framework-app-web-vue%401.1.7) (2026-12-13)
+
+**Note:** Version bump only for package @thestarweb/star-framework-app-web-vue
+
+
+
+
+
 ## [1.1.6](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web-vue%401.1.5...%40thestarweb%2Fstar-framework-app-web-vue%401.1.6) (2026-12-08)
 
 **Note:** Version bump only for package @thestarweb/star-framework-app-web-vue
