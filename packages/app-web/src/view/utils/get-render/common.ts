@@ -62,7 +62,7 @@ async function createRenderContext(
 			handleParentData = (data: any) =>
 				data.code && (data.code < 200 || data.code >= 300) ? data : undefined,
 		} = view.dataHandle || {};
-		const selfData = handleSelfData(data);
+		const selfData = handleSelfData(data, data);
 		let render = RenderContext.create(
 			dataContext.createChild(),
 			view.render,
@@ -73,12 +73,12 @@ async function createRenderContext(
 				? view.meta(selfData, selfData)
 				: view.meta || { title: "" };
 		return layouts.reduceRight(
-			({ render, meta, data }, currentValue) => {
+			({ render, meta, data: currentData }, currentValue) => {
 				const {
 					handleSelfData = () => undefined,
 					handleParentData = (data: any) => data,
 				} = currentValue.dataHandle || {};
-				const selfData = handleSelfData(data);
+				const selfData = handleSelfData(currentData, data);
 				return {
 					render: RenderContext.create(
 						dataContext.createChild(),
@@ -90,10 +90,10 @@ async function createRenderContext(
 						typeof currentValue.meta === "function"
 							? currentValue.meta(meta, selfData)
 							: currentValue.meta || meta,
-					data: handleParentData(data),
+					data: handleParentData(currentData, data),
 				};
 			},
-			{ render, meta, data: handleParentData(data) },
+			{ render, meta, data: handleParentData(data, data) },
 		);
 	} else {
 		return {

@@ -1,3 +1,4 @@
+import { ResponseWithMeta } from "../return-types/index.js";
 import { IRender } from "./render/render.js";
 
 export interface ViewMeta {
@@ -19,6 +20,6 @@ export interface RenderConfig {
 }
 
 export interface DataHandle {
-	handleSelfData?: (data: any) => any;
-	handleParentData?: (data: any) => any;
+	handleSelfData?: (data: any, rawData: ResponseWithMeta) => any;
+	handleParentData?: (data: any, rawData: ResponseWithMeta) => any;
 }
