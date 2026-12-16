@@ -25,6 +25,7 @@ export const createServerRender: (
 		if (prop.header["x-requested-with"] === "sf-page-render") {
 			const data = await nextPromise;
 			return new ResponseWithMeta({
+				...data,
 				code: data.code || 200,
 				header: data.header || {},
 				data: data.data,

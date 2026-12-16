@@ -5,10 +5,11 @@ export class ResponseWithMeta {
 	constructor(data: any, meta?: Partial<Omit<ResponseWithMeta, "data">>) {
 		Object.assign(this, meta);
 		this.data = data;
-		this.__ResponseWithMetaFlag = ResponseWithMeta.__ResponseWithMetaFlag;
 		Object.freeze(this);
 	}
-	public readonly __ResponseWithMetaFlag: string;
+	public get __ResponseWithMetaFlag() {
+		return ResponseWithMeta.__ResponseWithMetaFlag;
+	}
 	private static readonly __ResponseWithMetaFlag = "ResponseWithMeta";
 	static isResponseWithMeta(data: any): data is ResponseWithMeta {
 		if (!data || typeof data !== "object") return false;
