@@ -149,6 +149,11 @@ export function devServer(
 				vite.environments[getEnvironmentName("sf-web", "browser")];
 			_vite = vite;
 			context.indexHtml = await vite.transformIndexHtml("index.html", html);
+			vite.ws.send = function (event: any, payload?: any) {
+				if (!payload) {
+					allWs.forEach((ws) => ws.write(JSON.stringify(event)));
+				}
+			};
 		},
 		async start(main) {
 			const { info } = await import("./package-info.js");
