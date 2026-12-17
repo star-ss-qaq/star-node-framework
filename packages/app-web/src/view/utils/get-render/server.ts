@@ -19,7 +19,17 @@ export const createServerRender: (
 		const config: RenderConfig = {
 			prefix: prop.context.prefix,
 		};
-		const nextPromise = next(prop);
+		const nextPromise = (async () => {
+			try {
+				return await next(prop);
+			} catch {
+				return new ResponseWithMeta({
+					data: null,
+					header: {},
+					code: 500,
+				});
+			}
+		})();
 		const { accept, "sec-fetch-dest": fetchDest } = prop.header;
 		let pageData: any = undefined;
 		if (prop.header["x-requested-with"] === "sf-page-render") {
