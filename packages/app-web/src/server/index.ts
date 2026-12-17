@@ -46,7 +46,7 @@ export function createServerFactory(object: any) {
 				method,
 				url,
 				header: reqHeader,
-				body: rawBody,
+				body,
 				signal,
 				ipNoProxy,
 				ip,
@@ -68,6 +68,78 @@ export function createServerFactory(object: any) {
 								(info) => getInterceptors(info.obj),
 							);
 
+							// let body: any = rawBody;
+							let call: (
+								prop: CallProp,
+							) => ResponseWithMeta | Promise<ResponseWithMeta> = () =>
+								new ResponseWithMeta(null, { code: 404 });
+
+							if (route.finalRoute) {
+								const { obj, propertyKey } = route.finalRoute;
+
+								if (typeof (obj as any)[propertyKey] === "function") {
+									const paramType = paramMeta.getParamMetadata(
+										obj,
+										propertyKey,
+									);
+									if (paramType.types.body) {
+										interceptors.unshift(async (prop, next) => {
+											if (prop.body instanceof ReadableStream) {
+												if (method === "WS") {
+													const reader = prop.body.getReader();
+													prop.body = new ReadableStream({
+														async pull(c) {
+															const { value, done } = await reader.read();
+															if (done) {
+																c.close();
+																return;
+															}
+															if (value) {
+																switch (value[0]) {
+																	case WsMessageType.TEXT: {
+																		const { value: v2 } = await reader.read();
+																		c.enqueue(v2!.toString());
+																		break;
+																	}
+																	case WsMessageType.BINARY: {
+																		const { value: v2 } = await reader.read();
+																		c.enqueue(v2!);
+																		break;
+																	}
+																}
+															}
+														},
+													});
+												} else {
+													for (const h of handles) {
+														const handle = h(
+															reqHeader,
+															paramType.types.body!.type,
+														);
+														if (handle) {
+															prop.body = await handle(prop.body);
+															break;
+														}
+													}
+												}
+											}
+											return await next(prop);
+										});
+									}
+
+									call = async (req: CallProp) => {
+										const rawData = await paramMeta.call(obj, propertyKey, req);
+										return ResponseWithMeta.isResponseWithMeta(rawData)
+											? rawData
+											: new ResponseWithMeta(rawData);
+									};
+								} else {
+									call = () => new ResponseWithMeta((obj as any)[propertyKey]);
+								}
+
+								interceptors.push(...getInterceptors(obj, propertyKey));
+							}
+
 							interceptors.unshift(async (req, next) => {
 								try {
 									return await next(req);
@@ -85,70 +157,6 @@ export function createServerFactory(object: any) {
 								}
 							});
 							interceptors.unshift(serverRender);
-
-							let body: any = null;
-							let call: (
-								prop: CallProp,
-							) => ResponseWithMeta | Promise<ResponseWithMeta> = () =>
-								new ResponseWithMeta(null, { code: 404 });
-
-							if (route.finalRoute) {
-								const { obj, propertyKey } = route.finalRoute;
-
-								interceptors.push(...getInterceptors(obj, propertyKey));
-
-								if (typeof (obj as any)[propertyKey] === "function") {
-									const paramType = paramMeta.getParamMetadata(
-										obj,
-										propertyKey,
-									);
-									if (paramType.types.body) {
-										if (method === "WS") {
-											const reader = rawBody.getReader();
-											body = new ReadableStream({
-												async pull(c) {
-													const { value, done } = await reader.read();
-													if (done) {
-														c.close();
-														return;
-													}
-													if (value) {
-														switch (value[0]) {
-															case WsMessageType.TEXT: {
-																const { value: v2 } = await reader.read();
-																c.enqueue(v2!.toString());
-																break;
-															}
-															case WsMessageType.BINARY: {
-																const { value: v2 } = await reader.read();
-																c.enqueue(v2!);
-																break;
-															}
-														}
-													}
-												},
-											});
-										} else {
-											for (const h of handles) {
-												const handle = h(reqHeader, paramType.types.body.type);
-												if (handle) {
-													body = await handle(rawBody);
-													break;
-												}
-											}
-										}
-									}
-
-									call = async (req: CallProp) => {
-										const rawData = await paramMeta.call(obj, propertyKey, req);
-										return ResponseWithMeta.isResponseWithMeta(rawData)
-											? rawData
-											: new ResponseWithMeta(rawData);
-									};
-								} else {
-									call = () => new ResponseWithMeta((obj as any)[propertyKey]);
-								}
-							}
 
 							const handle = interceptors.reduceRight<
 								(prop: CallProp) => ResponseWithMeta | Promise<ResponseWithMeta>
