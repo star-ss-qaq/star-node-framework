@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.7.2](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.7.1...%40thestarweb%2Fstar-framework-app-web%401.7.2) (2026-12-15)
+
+### Bug Fixes
+
+* layout也应该要可以拿到原始数据 ([d20dbe3](https://github.com/star-ss-qaq/star-node-framework/commit/d20dbe3067d689ed48d3b4854a7ad73b27a89fe2))
+
+
 ## [1.7.1](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.7.0...%40thestarweb%2Fstar-framework-app-web%401.7.1) (2026-12-14)
 
 ### Bug Fixes
