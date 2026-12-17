@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.7.3](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.7.2...%40thestarweb%2Fstar-framework-app-web%401.7.3) (2026-12-17)
+
+### Bug Fixes
+
+* 优化数据 ([23f7200](https://github.com/star-ss-qaq/star-node-framework/commit/23f720096043919854b89e65658668136f10bada))
+* 修复vue热更新中一些原本的自定义事件没有被正确转发的问题 ([e47bd67](https://github.com/star-ss-qaq/star-node-framework/commit/e47bd6749ac900f6fe6d68d8947bdaa5ce4784c5))
+* 参数解析拦截器化，同时让错误可被view捕获 ([ee89d94](https://github.com/star-ss-qaq/star-node-framework/commit/ee89d9450c96e8a7d8a13cf14e85b5c9d99bc717))
+* 将服务器的错误状态返回view ([f69b75d](https://github.com/star-ss-qaq/star-node-framework/commit/f69b75d499983ea482456cab238730e1560c5244))
+
+
 ## [1.7.2](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.7.1...%40thestarweb%2Fstar-framework-app-web%401.7.2) (2026-12-15)
 
 ### Bug Fixes
