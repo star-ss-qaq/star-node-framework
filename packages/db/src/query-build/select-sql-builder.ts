@@ -293,7 +293,7 @@ export class SelectQueryBuild<
 		if (this._orderBy.length > 0) {
 			sqls.push(
 				"ORDER BY",
-				this._orderBy.map((i) => `${i.col} ${i.order}`).join(", "),
+				this._orderBy.map((i) => `\`${i.col}\` ${i.order}`).join(", "),
 			);
 		}
 

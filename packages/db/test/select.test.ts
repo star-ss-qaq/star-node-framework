@@ -76,4 +76,11 @@ describe("测试SELECT语句拼接", () => {
 			[""],
 		);
 	});
+	test("排序", async () => {
+		checkSql(
+			db.select("user").addSelect("createTime").orderBy("id").toSql(),
+			"SELECT `user`.`create_time` AS `createTime` FROM `test`.`user` AS `user` ORDER BY `id` DESC",
+			[],
+		);
+	});
 });
