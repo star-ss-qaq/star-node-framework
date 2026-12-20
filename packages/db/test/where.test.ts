@@ -2,6 +2,7 @@ import { expect, describe, test } from "vitest";
 import { SFDB, Column, Or, Raw } from "../src/index.js";
 import { baseSchema } from "./base/schema.js";
 import { checkSql } from "./base/utils.js";
+import { Like } from "../src/query-build/utils/where.js";
 
 describe("where条件", () => {
 	const db = new SFDB(baseSchema, { type: "test-only" });
@@ -93,6 +94,17 @@ describe("where条件", () => {
 				.toSql(),
 			"SELECT `user`.`create_time` AS `createTime` FROM `test`.`user` AS `user` WHERE (`user`.`id` = ? OR `user`.`name` = ?)",
 			[1, "system"],
+		);
+	});
+	test("where条件-like", async () => {
+		checkSql(
+			db
+				.select("user")
+				.addSelect("createTime")
+				.where("name", Like("h%"))
+				.toSql(),
+			"SELECT `user`.`create_time` AS `createTime` FROM `test`.`user` AS `user` WHERE `user`.`name` LIKE ?",
+			["h%"],
 		);
 	});
 });

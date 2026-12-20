@@ -309,6 +309,9 @@ export function Raw<T extends Record<string, any>>(
 		return res;
 	};
 }
+export function Like(value: string) {
+	return Raw((field) => ({ sql: `${field} LIKE ?`, bindings: [value] }));
+}
 
 export function Column<T extends Record<string, any>, CT>(
 	col: keyof T,
