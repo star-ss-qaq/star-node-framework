@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.3.0](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-db%401.2.6...%40thestarweb%2Fstar-framework-db%401.3.0) (2026-12-20)
+
+### Bug Fixes
+
+* 修复order by时字段没有使用反引号导致某些情况下发生异常 ([97fd8f9](https://github.com/star-ss-qaq/star-node-framework/commit/97fd8f997e6fd59ef88326102e2b1691a0a8f777))
+
+### Features
+
+* where条件添加Like内置方法 ([5dbeb2f](https://github.com/star-ss-qaq/star-node-framework/commit/5dbeb2fd8e38e8f8b9b614bdc593c9af3b89ceeb))
+
+
 ## [1.2.6](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-db%401.2.5...%40thestarweb%2Fstar-framework-db%401.2.6) (2026-11-25)
 
 **Note:** Version bump only for package @thestarweb/star-framework-db
