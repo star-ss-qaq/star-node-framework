@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.7.4](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.7.3...%40thestarweb%2Fstar-framework-app-web%401.7.4) (2026-12-24)
+
+### Bug Fixes
+
+* 修复解析json数据字符串时“\"”被识别为异常的问题 ([e8c895d](https://github.com/star-ss-qaq/star-node-framework/commit/e8c895d804e39f889a4e70fff2169d247fa6d4ec))
+
+
 ## [1.7.3](https://github.com/star-ss-qaq/star-node-framework/compare/%40thestarweb%2Fstar-framework-app-web%401.7.2...%40thestarweb%2Fstar-framework-app-web%401.7.3) (2026-12-17)
 
 ### Bug Fixes
