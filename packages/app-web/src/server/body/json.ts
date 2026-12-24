@@ -91,13 +91,15 @@ export const JSONBody: bodyParse = (header, targetType) => {
 							case charCodeN:
 								strings.push("\n");
 								break;
-
+							case charCodeQuote:
+								strings.push('"');
+								break;
 							case charCodeU:
 								// t = charCodeReturn;
 								throw new Error("暂时不支持\\u编码");
 								break;
 							default:
-								charError(char, ["r", "n", "t", "\\"]);
+								charError(char, ["r", "n", "t", "\\", '"']);
 						}
 					}
 				}
